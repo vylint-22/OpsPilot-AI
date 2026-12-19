@@ -2,6 +2,8 @@
 
 OpsPilot AI is an intelligent DevOps monitoring, incident management and automation platform designed to help development and operations teams manage system incidents efficiently.
 
+OpsPilot AI is an AI-powered DevOps platform that helps teams detect, track and manage technical problems in their applications and services. It monitors incidents, identifies their severity, sends automatic alerts through Slack, supports incident escalation and resolution, and generates daily incident summaries. This helps teams respond to problems faster, reduce manual work and keep their systems running smoothly.
+
 The platform provides a central dashboard where users can view incident statistics, monitor system connectivity and track incident activity.
 
 The dashboard displays:
@@ -124,13 +126,201 @@ OpsPilot AI is developed using modern web technologies, backend services and wor
 ## 4. Project Architecture
 
 ### 4.1 System Architecture
+OpsPilot AI follows a client-server architecture. The frontend communicates with the backend through REST APIs. The backend processes incident information and stores records in MongoDB Atlas.
 
+The n8n workflows automate incident detection, escalation, resolution notifications and daily reports. Slack is used to send real-time incident notifications to the operations team.
+
+**System Flow**
+
+1. User interacts with the React dashboard.
+2. Frontend sends requests to the Express backend.
+3. Backend processes requests and manages incident records.
+4. MongoDB Atlas stores incident information.
+5. n8n runs automated workflows.
+6. Slack sends notifications to the operations team.
 ### 4.2 Project Folder Structure
+The project is organised into two main folders: Backend and Frontend.
+
+**Backend Folder**
+
+Contains the server-side code, API routes, controllers, database models, middleware and automation services.
+
+<img width="292" height="634" alt="Screenshot 2026-12-19 at 3 58 00 PM" src="https://github.com/user-attachments/assets/52632b33-547b-419d-8218-0e59f8fd607b" />
+
+
+**Frontend Folder**
+
+Contains the user interface, dashboard pages, reusable components, styling and API connection files.
+
+<img width="288" height="575" alt="Screenshot 2026-12-19 at 3 58 29 PM" src="https://github.com/user-attachments/assets/7669fe4c-7a61-4b30-b6fe-043f1662d3be" />
 
 ### 4.3 Important Files and Their Responsibilities
+The following files are important for the development and operation of OpsPilot AI.
 
+**Backend Files**
 
+| File | Responsibility |
+|---|---|
+| `index.js` | Starts the backend server and connects routes. |
+| `incident.controller.js` | Handles incident creation, updates, escalation and resolution. |
+| `incident.routes.js` | Defines incident API endpoints. |
+| `incident.model.js` | Defines the incident database structure. |
+| `report.controller.js` | Handles incident report generation. |
+| `n8n.service.js` | Connects the backend with n8n workflows. |
+| `deduplication.service.js` | Prevents duplicate incident records. |
+| `validateIncident.js` | Validates incoming incident data. |
+| `errorHandler.js` | Handles backend errors. |
+| `db.config.js` | Manages MongoDB Atlas connection. |
 
+**Frontend Files**
+
+| File | Responsibility |
+|---|---|
+| `App.jsx` | Main React application and routing. |
+| `Overview.jsx` | Displays the main dashboard. |
+| `Incidents.jsx` | Displays and manages incidents. |
+| `Services.jsx` | Displays infrastructure service information. |
+| `Monitoring.jsx` | Displays monitoring statistics and charts. |
+| `Automations.jsx` | Displays automation and connectivity information. |
+| `api.js` | Connects the frontend with backend APIs. |
+| `App.css` | Contains application styling. |
+
+These files work together to provide incident monitoring, management and automated response.
+## 5. Code0 Assisted Development
+
+Code0 was used as an AI-assisted development tool during the development of OpsPilot AI. It helped with understanding requirements, writing code, fixing errors and improving the project.
+
+Instead of writing every part manually, we used prompts to explain the required functionality and received coding assistance.
+
+### 5.1 Prompts and Their Implementation
+
+**Prompt 1: Backend Development**
+
+"Create a Node.js and Express backend for an incident management system with APIs to create, view, update, escalate and resolve incidents."
+
+**What it helped us do:**
+
+It helped us develop the backend API structure and incident management functionality.
+
+**Prompt 2: Database Integration**
+
+"Help me connect MongoDB Atlas with my Express backend and create a Mongoose model for storing incident details."
+
+**What it helped us do:**
+
+It helped us configure the database connection and create the incident data model.
+
+**Prompt 3: Frontend Dashboard**
+
+"Create a React dashboard for a DevOps incident management platform with pages for Overview, Incidents, Services, Monitoring and Automations."
+
+**What it helped us do:**
+
+It helped us build the dashboard layout and individual frontend pages.
+
+**Prompt 4: Error Fixing and Testing**
+
+"Review the incident API code, identify possible errors and help me test the API endpoints."
+
+**What it helped us do:**
+
+It helped us identify coding issues, improve API handling and test backend functionality.
+<img width="1440" height="900" alt="Screenshot 2026-12-18 at 10 41 11 AM" src="https://github.com/user-attachments/assets/c81f5c1e-6997-44d2-817a-ef9b762a8a13" />
+## 6. n8n Workflows and Slack Integration
+
+OpsPilot AI uses n8n to automate incident management tasks. These workflows reduce manual work and help the operations team respond to incidents faster.
+
+### 6.1 Incident Detection Workflow
+<img width="1440" height="900" alt="Screenshot 2026-12-19 at 3 46 20 PM" src="https://github.com/user-attachments/assets/3ae4b1e3-981a-467d-a7ab-a12f2502d55b" />
+This workflow receives monitoring alerts through a webhook, validates the alert details and processes the incident. It also sends a notification to Slack.
+
+### 6.2 Incident Escalation Workflow
+<img width="1440" height="900" alt="Screenshot 2026-12-19 at 3 46 36 PM" src="https://github.com/user-attachments/assets/e31699e8-b101-430c-8d22-cb4ad4dd2e44" />
+This workflow helps escalate unresolved incidents based on their severity. It sends escalation details to the operations team through Slack.
+
+### 6.3 Incident Resolution Workflow
+<img width="1440" height="900" alt="Screenshot 2026-12-19 at 3 47 20 PM" src="https://github.com/user-attachments/assets/a96db78e-abd1-4eb8-93ce-6ef9fcb1bb2f" />
+This workflow handles incident resolution notifications and informs the operations team when an incident is resolved.
+
+### 6.4 Daily Incident Summary Workflow
+<img width="1440" height="900" alt="Screenshot 2026-12-19 at 3 47 36 PM" src="https://github.com/user-attachments/assets/4a543519-18fa-4bc3-abab-fff382397998" />
+
+This workflow runs on a daily schedule and collects incident information from the backend. It prepares a summary report and sends it to Slack.
+
+### 6.5 Slack Integration
+<img width="1440" height="900" alt="Screenshot 2026-12-19 at 3 47 53 PM" src="https://github.com/user-attachments/assets/b678184a-7c6b-4357-a62c-83dd8c95d9bf" />
+
+Slack is integrated with n8n to deliver incident alerts, escalation notifications, resolution updates and daily reports to the `#ops-alerts` channel.
+
+This helps the operations team stay informed about important incidents.
+
+## 7. Real-World Business Examples and Outputs
+
+OpsPilot AI is designed to address common problems faced by companies that manage applications, servers and online services.
+
+### 7.1 Real-World Business Scenario
+
+Consider an e-commerce company that operates an online payment service.
+
+If the payment service starts experiencing a high number of API errors, customers may face failed transactions and payment delays.
+
+Without automated monitoring, the operations team may take time to identify the problem and notify the responsible team.
+
+OpsPilot AI helps address this situation by monitoring incident information and automating the response process.
+
+### 7.2 Incident Detection
+
+**Business Problem:**
+
+A sudden increase in payment failures can affect customer experience and business revenue.
+
+**OpsPilot Solution:**
+
+The system receives an alert when the error rate crosses the configured threshold. It creates an incident and notifies the operations team through Slack.
+
+### 7.3 Incident Escalation
+
+**Business Problem:**
+
+An unresolved critical issue may require immediate attention from senior technical staff.
+
+**OpsPilot Solution:**
+
+The operations team can escalate an incident from HIGH to CRITICAL. The updated severity is saved, and an automated Slack notification is sent.
+
+### 7.4 Incident Resolution
+
+**Business Problem:**
+
+After fixing an issue, team members need to update incident records and inform other stakeholders.
+
+**OpsPilot Solution:**
+
+The team can resolve an incident through the dashboard by providing a resolution summary. The system updates its status and sends a resolution notification.
+
+### 7.5 Daily Incident Summary
+
+**Business Problem:**
+
+Operations teams need a regular overview of incident activity to understand system performance and pending issues.
+
+**OpsPilot Solution:**
+
+The daily summary workflow collects incident information, prepares a report and sends it to the Slack channel.
+
+### 7.6 Project Outputs
+
+The main outputs of OpsPilot AI include:
+
+- Centralised incident monitoring dashboard.
+- Incident creation and management.
+- Severity escalation and tracking.
+- Automated Slack notifications.
+- Incident resolution records.
+- Daily incident summary reports.
+- n8n workflow automation.
+
+These features help companies reduce manual monitoring work, improve incident visibility and support faster incident response.
 
 
 
