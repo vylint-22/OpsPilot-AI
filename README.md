@@ -90,6 +90,8 @@ The page helps operations teams understand the automation setup and check the co
 https://github.com/user-attachments/assets/fcb7aacf-5a4e-4886-bf7f-2f9988d48594
 
 
+
+
 ### Complete Walkthrough of the OpsPilot AI Platform
 
 ## 3. Technology Stack
@@ -226,6 +228,33 @@ It helped us build the dashboard layout and individual frontend pages.
 
 It helped us identify coding issues, improve API handling and test backend functionality.
 <img width="1440" height="900" alt="Screenshot 2026-12-18 at 10 41 11 AM" src="https://github.com/user-attachments/assets/c81f5c1e-6997-44d2-817a-ef9b762a8a13" />
+
+### 5.2 Independent Verification and Final Outcomes
+
+After receiving assistance from Code0, the generated code and changes were reviewed and tested to verify that they worked as expected.
+
+**Activity 1: Backend API Development**
+
+- **Independent verification:** Tested the incident API endpoints to check incident creation, retrieval, escalation and resolution.
+- **Final outcome:** Successfully implemented the incident management APIs.
+
+**Activity 2: MongoDB Integration**
+
+- **Independent verification:** Checked the MongoDB Atlas connection and verified that incident records could be stored and retrieved.
+- **Final outcome:** Successfully connected the backend to MongoDB Atlas.
+
+**Activity 3: Frontend Dashboard Development**
+
+- **Independent verification:** Ran the React application and checked the Overview, Incidents, Services, Monitoring and Automations pages.
+- **Final outcome:** Developed a functional dashboard connected to the backend APIs.
+
+**Activity 4: Debugging and Testing**
+
+- **Independent verification:** Tested API responses, checked application behaviour and ran the backend automated test suite.
+- **Final outcome:** Fixed identified issues and verified that all 14 backend tests passed.
+
+Code0 supported the development process, while testing and verification helped ensure that the implemented features worked correctly.
+
 ## 6. n8n Workflows and Slack Integration
 
 OpsPilot AI uses n8n to automate incident management tasks. These workflows reduce manual work and help the operations team respond to incidents faster.
@@ -321,6 +350,173 @@ The main outputs of OpsPilot AI include:
 - n8n workflow automation.
 
 These features help companies reduce manual monitoring work, improve incident visibility and support faster incident response.
+
+## 8. Setup and Installation
+
+Follow these steps to set up OpsPilot AI on your local machine.
+
+### 8.1 Prerequisites
+
+Make sure the following tools are installed:
+
+- Node.js and npm
+- MongoDB Atlas account
+- Git
+- Visual Studio Code
+- Docker Desktop (for running n8n locally)
+
+### 8.2 Clone the Repository
+
+Clone the project from GitHub:
+
+```bash
+git clone https://github.com/vylint-22/OpsPilot-AI.git
+cd OpsPilot-AI
+```
+
+### 8.3 Install Backend Dependencies
+
+Open the terminal and run:
+
+```bash
+cd backend
+npm install
+```
+
+### 8.4 Install Frontend Dependencies
+
+Open another terminal from the project root and run:
+
+```bash
+cd frontend
+npm install
+```
+
+### 8.5 Environment Configuration
+
+Configure the environment variables required by the backend.
+
+Create a `.env` file inside the `backend` folder and add the required settings:
+
+```env
+PORT=3000
+MONGODB_URI=your_mongodb_connection_string
+```
+
+Replace the MongoDB value with your own MongoDB Atlas connection string.
+
+Configure the required n8n webhook URLs and authentication settings using your local environment values.
+
+**Important:** Do not upload real database credentials, API keys or webhook secrets to GitHub.
+
+## 9. Running the Application
+
+After completing the installation and environment configuration, follow these steps to start OpsPilot AI.
+
+### 9.1 Start the Backend Server
+
+Open the first terminal and run:
+
+```bash
+cd backend
+npm run dev
+```
+
+The backend API will run at:
+
+`http://localhost:3000`
+
+### 9.2 Start the Frontend Application
+
+Open a second terminal from the project root and run:
+
+```bash
+cd frontend
+npm run dev
+```
+
+The React application will be available at:
+
+`http://localhost:5173`
+
+Open this URL in your browser to access the OpsPilot AI dashboard.
+
+### 9.3 Start n8n Automation
+
+Start Docker Desktop and make sure the n8n container is running.
+
+Open n8n in your browser:
+
+`http://localhost:5678`
+
+Make sure the required OpsPilot workflows are configured and active.
+
+### 9.4 Access the Application
+
+Once the backend, frontend and required n8n workflows are running, you can:
+
+- View the incident monitoring dashboard.
+- Create and manage incidents.
+- Monitor infrastructure services.
+- Escalate and resolve incidents.
+- Receive automated Slack notifications.
+- View daily incident summaries.
+
+## 10. Testing and Known Limitations
+
+### 10.1 Testing
+
+OpsPilot AI was tested to verify its main application features and backend functionality.
+
+**Backend Testing**
+- Tested incident creation and retrieval APIs.
+- Tested incident status updates.
+- Tested incident escalation functionality.
+- Tested incident resolution functionality.
+- Verified MongoDB Atlas connectivity and database operations.
+- Tested API responses and error handling.
+
+**Frontend Testing**
+- Verified dashboard data and statistics.
+- Tested incident search and filtering.
+- Checked service and monitoring pages.
+- Verified incident escalation and resolution actions.
+- Checked frontend communication with backend APIs.
+
+**Automation Testing**
+- Tested incident detection workflow.
+- Verified escalation notifications through Slack.
+- Tested incident resolution notifications.
+- Tested the daily incident summary workflow.
+
+**Automated Test Results**
+
+The backend automated test suite completed successfully with 14 passing tests.
+
+### 10.2 Known Limitations
+
+The current version of OpsPilot AI has the following limitations:
+
+- The platform currently focuses on incident monitoring and management rather than complete infrastructure observability.
+- Monitoring alerts depend on configured inputs and integrations.
+- n8n automation requires the n8n service and configured workflows to be running.
+- Slack notifications require a valid Slack integration and configuration.
+- The current application is designed as a development project and has not been deployed as a production-grade monitoring service.
+- Authentication, role-based access control and advanced security features can be expanded in future versions.
+
+### 10.3 Future Improvements
+
+Potential improvements include:
+
+- Integration with real-time monitoring tools such as Prometheus and Grafana.
+- Advanced incident analytics and reporting.
+- Role-based access control.
+- Cloud deployment and scalable infrastructure.
+- AI-assisted incident analysis and resolution recommendations.
+
+These improvements can make OpsPilot AI more suitable for larger production environments.
+
+
 
 
 
