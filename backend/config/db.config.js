@@ -19,7 +19,7 @@ const connectDB = async () => {
     });
     isConnected = true;
     connectionState = 'connected';
-    console.log(`MongoDB connected to ${MONGODB_URI}`);
+    console.log('MongoDB connected successfully');
   } catch (error) {
     connectionState = 'disconnected';
     console.error('Failed to connect to MongoDB:', error.message);
